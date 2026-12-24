@@ -153,7 +153,7 @@ export const NotificationsPage: React.FC = () => {
       <aside className="admin-rail">
         <div className="rail-top">
           <button
-            className={`rail-btn ${pathname === '/' ? 'rail-btn-active' : ''}`}
+            className={`rail-btn ${pathname === '/notes' ? 'rail-btn-active' : ''}`}
             type="button"
             title="首页"
             onClick={() => navigate('/')}
@@ -168,7 +168,7 @@ export const NotificationsPage: React.FC = () => {
           >
             <IconFile style={{ fontSize: 22 }} />
           </button>
-          <button className="rail-btn" type="button" title="动态" onClick={() => navigate('/')}>
+          <button className="rail-btn" type="button" title="动态" onClick={() => navigate('/notes')}>
             <IconFire style={{ fontSize: 22 }} />
           </button>
           <button

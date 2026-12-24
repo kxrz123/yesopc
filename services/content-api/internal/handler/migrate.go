@@ -14,6 +14,9 @@ var schemaSQL string
 //go:embed community.sql
 var communitySQL string
 
+//go:embed admin.sql
+var adminSQL string
+
 func splitSQLStatements(src string) []string {
 	var out []string
 	var b strings.Builder
@@ -74,6 +77,9 @@ func MigrateCommunity(db *sql.DB) error {
 		return err
 	}
 	if err := execSQLScript(db, "社区库表迁移", communitySQL); err != nil {
+		return err
+	}
+	if err := execSQLScript(db, "管理后台库表迁移", adminSQL); err != nil {
 		return err
 	}
 	return nil

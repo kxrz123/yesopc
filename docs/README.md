@@ -7,6 +7,7 @@
 - **API 契约**：`docs/api/contract.md`
 - **数据库设计**：`docs/database-design.md`（含 Mermaid 与 PNG 引用）
 - **社区库表迁移**：`docs/supabase-migration-community-v20261224.sql`
+- **管理后台库表迁移**：`docs/supabase-migration-admin-v20261224.sql`
 - **ER 图 PNG**：`docs/database-erd.png`
 - **ER 图 Mermaid 源**：`docs/database-erd.mmd`（修改后可用 mermaid-cli 重新导出 PNG）
 - **阿里云部署**：`docs/deploy-aliyun-yesopc-com.md`

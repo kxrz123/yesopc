@@ -66,7 +66,7 @@ func ListFavoritesHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 				articles.created_at,
 				articles.updated_at
 			FROM user_article_favorites f
-			INNER JOIN articles ON articles.id = f.article_id AND articles.status = 'published'
+			INNER JOIN articles ON articles.id = f.article_id AND articles.status = 'published' AND COALESCE(articles.hidden, false) = false
 			LEFT JOIN users ON articles.user_id = users.id
 			WHERE f.user_id = $1::uuid
 			ORDER BY f.created_at DESC
@@ -110,7 +110,7 @@ func ListFavoritesHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 		var total int64
 		err = svcCtx.DB.QueryRowContext(r.Context(), `
 			SELECT count(*) FROM user_article_favorites f
-			INNER JOIN articles a ON a.id = f.article_id AND a.status = 'published'
+			INNER JOIN articles a ON a.id = f.article_id AND a.status = 'published' AND COALESCE(a.hidden, false) = false
 			WHERE f.user_id = $1::uuid`, uid).Scan(&total)
 		if err != nil {
 			writeErr(w, http.StatusInternalServerError, err.Error())
@@ -150,7 +150,7 @@ func AddFavoriteHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 		}
 		var exists bool
 		err := svcCtx.DB.QueryRowContext(r.Context(), `
-			SELECT EXISTS(SELECT 1 FROM articles WHERE id = $1::uuid AND status = 'published')`,
+			SELECT EXISTS(SELECT 1 FROM articles WHERE id = $1::uuid AND status = 'published' AND COALESCE(hidden, false) = false)`,
 			aid).Scan(&exists)
 		if err != nil {
 			writeErr(w, http.StatusInternalServerError, err.Error())

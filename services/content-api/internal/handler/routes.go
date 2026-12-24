@@ -300,5 +300,50 @@ func RegisterRoutes(server *rest.Server, ctx *svc.ServiceContext) {
 			Path:    "/api/v1/messages/read",
 			Handler: ReadMessagesHandler(ctx),
 		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/admin/overview",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodGet,
+			Path:    "/api/v1/admin/overview",
+			Handler: AdminOverviewHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/admin/users",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodGet,
+			Path:    "/api/v1/admin/users",
+			Handler: AdminUsersHandler(ctx),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/admin/users",
+			Handler: AdminUsersHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/admin/content",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodGet,
+			Path:    "/api/v1/admin/content",
+			Handler: AdminContentHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/admin/moderate",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/admin/moderate",
+			Handler: AdminModerateHandler(ctx),
+		},
 	})
 }

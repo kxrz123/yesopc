@@ -325,6 +325,8 @@ PK：`(notification_id, user_id)`。
 
 `notes` 增补 `title`、`topic`、`project_id`。既有 `user_follows`、`user_article_favorites` 继续给 Flutter 使用；文章收藏会同步写入 `user_saves`。
 
+管理后台另增：`users.is_admin` / `users.disabled`，以及 `notes`、`articles`、`projects`、`opportunities`、`note_comments` 的 `hidden` 标记；审核动作写入 `moderation_logs`。公开社区接口不返回已隐藏内容或已停用账号。DDL 见 `docs/supabase-migration-admin-v20261224.sql`。
+
 ---
 
 ## 6. 相关文件

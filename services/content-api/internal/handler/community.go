@@ -96,23 +96,23 @@ type communityMe struct {
 }
 
 type communityState struct {
-	Following    []string          `json:"following"`
-	Saved        []string          `json:"saved"`
-	Liked        []string          `json:"liked"`
-	Unread       int               `json:"unread"`
-	Preferences  map[string]bool   `json:"preferences"`
-	Private      []communityPost   `json:"private"`
-	Threads      map[string][]dmItem `json:"threads"`
+	Following   []string            `json:"following"`
+	Saved       []string            `json:"saved"`
+	Liked       []string            `json:"liked"`
+	Unread      int                 `json:"unread"`
+	Preferences map[string]bool     `json:"preferences"`
+	Private     []communityPost     `json:"private"`
+	Threads     map[string][]dmItem `json:"threads"`
 }
 
 type dmItem struct {
-	ID     string `json:"id"`
-	From   string `json:"from"`
-	Text   string `json:"text"`
-	Time   string `json:"time"`
-	Stamp  int64  `json:"stamp"`
-	Job    string `json:"job,omitempty"`
-	Mine   bool   `json:"mine"`
+	ID    string `json:"id"`
+	From  string `json:"from"`
+	Text  string `json:"text"`
+	Time  string `json:"time"`
+	Stamp int64  `json:"stamp"`
+	Job   string `json:"job,omitempty"`
+	Mine  bool   `json:"mine"`
 }
 
 type inboxContact struct {
@@ -315,6 +315,7 @@ func listPeople(svcCtx *svc.ServiceContext, r *http.Request) ([]communityPerson,
 			COALESCE(p.open_to_collab, true)
 		FROM users u
 		LEFT JOIN user_profiles p ON p.user_id = u.id
+		WHERE COALESCE(u.disabled, false) = false
 		ORDER BY u.created_at DESC
 		LIMIT 200`)
 	if err != nil {
@@ -346,10 +347,11 @@ func listPublicPosts(svcCtx *svc.ServiceContext, r *http.Request) ([]communityPo
 			n.created_at,
 			COALESCE(n.topic, ''),
 			(SELECT count(*) FROM note_likes l WHERE l.note_id = n.id),
-			(SELECT count(*) FROM note_comments c WHERE c.note_id = n.id),
+			(SELECT count(*) FROM note_comments c WHERE c.note_id = n.id AND COALESCE(c.hidden, false) = false),
 			COALESCE(n.project_id::text, '')
 		FROM notes n
-		WHERE n.visibility = 'public'
+		LEFT JOIN users u ON u.id = n.user_id
+		WHERE n.visibility = 'public' AND COALESCE(n.hidden, false) = false AND COALESCE(u.disabled, false) = false
 		ORDER BY n.created_at DESC
 		LIMIT 200`)
 	if err != nil {
@@ -384,6 +386,7 @@ func loadThreads(svcCtx *svc.ServiceContext, r *http.Request, ids []string) (map
 	rows, err := svcCtx.DB.QueryContext(r.Context(), `
 		SELECT note_id::text, user_id::text, body
 		FROM note_comments
+		WHERE COALESCE(hidden, false) = false
 		ORDER BY created_at ASC
 		LIMIT 2000`)
 	if err != nil {
@@ -406,6 +409,8 @@ func listProjects(svcCtx *svc.ServiceContext, r *http.Request) ([]communityProje
 			p.id::text, p.name, p.summary, p.user_id::text, p.category, p.stage, p.about, p.logo_index,
 			(SELECT count(*) FROM user_saves s WHERE s.target_type = 'project' AND s.target_id = p.id)
 		FROM projects p
+		LEFT JOIN users u ON u.id = p.user_id
+		WHERE COALESCE(p.hidden, false) = false AND COALESCE(u.disabled, false) = false
 		ORDER BY p.created_at DESC
 		LIMIT 200`)
 	if err != nil {
@@ -425,9 +430,11 @@ func listProjects(svcCtx *svc.ServiceContext, r *http.Request) ([]communityProje
 
 func listOpportunities(svcCtx *svc.ServiceContext, r *http.Request) ([]communityJob, error) {
 	rows, err := svcCtx.DB.QueryContext(r.Context(), `
-		SELECT id::text, title, user_id::text, kind, city, pay, description, tags, created_at
-		FROM opportunities
-		ORDER BY created_at DESC
+		SELECT o.id::text, o.title, o.user_id::text, o.kind, o.city, o.pay, o.description, o.tags, o.created_at
+		FROM opportunities o
+		LEFT JOIN users u ON u.id = o.user_id
+		WHERE COALESCE(o.hidden, false) = false AND COALESCE(u.disabled, false) = false
+		ORDER BY o.created_at DESC
 		LIMIT 200`)
 	if err != nil {
 		return nil, err
@@ -452,7 +459,7 @@ func listPublishedArticles(svcCtx *svc.ServiceContext, r *http.Request) ([]commu
 	rows, err := svcCtx.DB.QueryContext(r.Context(), `
 		SELECT id::text, user_id::text, title, COALESCE(summary, ''), COALESCE(body_html, ''), created_at
 		FROM articles
-		WHERE status = 'published'
+		WHERE status = 'published' AND COALESCE(hidden, false) = false
 		ORDER BY COALESCE(published_at, created_at) DESC
 		LIMIT 100`)
 	if err != nil {
@@ -553,7 +560,7 @@ func loadMeState(svcCtx *svc.ServiceContext, r *http.Request, uid string) (*comm
 	st := &communityState{
 		Following: []string{}, Saved: []string{}, Liked: []string{},
 		Preferences: map[string]bool{"open": open, "quiet": false, "personal": false},
-		Private: []communityPost{}, Threads: map[string][]dmItem{},
+		Private:     []communityPost{}, Threads: map[string][]dmItem{},
 	}
 	_ = svcCtx.DB.QueryRowContext(r.Context(), `
 		SELECT COALESCE(open_to_collab, true), COALESCE(quiet, false), COALESCE(default_private, false)

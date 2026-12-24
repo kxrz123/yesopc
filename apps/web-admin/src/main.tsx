@@ -8,20 +8,65 @@ import { LoginPage } from './pages/LoginPage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { NotificationsPage } from './pages/NotificationsPage';
 import { FilesPage } from './pages/FilesPage';
-
-const AUTH_KEY = 'yesopc_admin_logged_in';
-
-const isAuthed = () => localStorage.getItem(AUTH_KEY) === '1';
+import { ModerationPage } from './pages/ModerationPage';
+import { clearAdminSession, fetchAdminMe } from './auth';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  if (!isAuthed()) {
+  const [state, setState] = React.useState<'loading' | 'ok' | 'no'>('loading');
+
+  React.useEffect(() => {
+    let cancelled = false;
+    fetchAdminMe()
+      .then((me) => {
+        if (cancelled) return;
+        if (!me) {
+          clearAdminSession();
+          setState('no');
+          return;
+        }
+        setState('ok');
+      })
+      .catch(() => {
+        if (!cancelled) {
+          clearAdminSession();
+          setState('no');
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (state === 'loading') {
+    return <div className="moderation-loading">正在验证管理员身份…</div>;
+  }
+  if (state === 'no') {
     return <Navigate to="/login" replace />;
   }
   return <>{children}</>;
 };
 
 const LoginRoute: React.FC = () => {
-  if (isAuthed()) {
+  const [state, setState] = React.useState<'loading' | 'ok' | 'login'>('loading');
+
+  React.useEffect(() => {
+    let cancelled = false;
+    fetchAdminMe()
+      .then((me) => {
+        if (!cancelled) setState(me ? 'ok' : 'login');
+      })
+      .catch(() => {
+        if (!cancelled) setState('login');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (state === 'loading') {
+    return <div className="moderation-loading">正在验证管理员身份…</div>;
+  }
+  if (state === 'ok') {
     return <Navigate to="/" replace />;
   }
   return <LoginPage />;
@@ -33,6 +78,14 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
       <Routes>
         <Route
           path="/"
+          element={
+            <ProtectedRoute>
+              <ModerationPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/notes"
           element={
             <ProtectedRoute>
               <SocialNotesPage />
@@ -69,4 +122,3 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     </BrowserRouter>
   </React.StrictMode>,
 );
-

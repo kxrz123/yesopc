@@ -50,6 +50,79 @@ body {
   background: #f7f8fa;
 }
 
+.moderation-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4e5969;
+}
+
+.moderation-page {
+  height: 100vh;
+  padding: 24px 28px 40px;
+  background: #f7f8fa;
+  overflow: auto;
+}
+
+.moderation-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.moderation-top strong {
+  display: block;
+  font-size: 20px;
+}
+
+.moderation-top span {
+  color: #86909c;
+  font-size: 13px;
+}
+
+.moderation-toolbar {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.moderation-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.moderation-card {
+  background: #fff;
+  border: 1px solid #e5e6eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.moderation-card span,
+.moderation-card em {
+  display: block;
+  color: #86909c;
+  font-style: normal;
+}
+
+.moderation-card strong {
+  display: block;
+  font-size: 28px;
+  margin: 8px 0 4px;
+}
+
+.moderation-body {
+  display: inline-block;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* 让主列在 grid 里能按高度参与 flex/overflow 计算，避免子项 min-height:auto 撑破布局 */
 .admin-page > main {
   min-height: 0;

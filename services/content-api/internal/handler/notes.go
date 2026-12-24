@@ -83,7 +83,7 @@ func ListNotesHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 					notes.created_at
 				FROM notes
 				LEFT JOIN users ON notes.user_id = users.id
-				WHERE notes.visibility = 'public' AND notes.user_id = $1::uuid
+				WHERE notes.visibility = 'public' AND COALESCE(notes.hidden, false) = false AND notes.user_id = $1::uuid
 				ORDER BY notes.created_at DESC
 				LIMIT 100`, authorID)
 		} else {
@@ -96,7 +96,7 @@ func ListNotesHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 					notes.created_at
 				FROM notes
 				LEFT JOIN users ON notes.user_id = users.id
-				WHERE notes.visibility = 'public'
+				WHERE notes.visibility = 'public' AND COALESCE(notes.hidden, false) = false
 				ORDER BY notes.created_at DESC
 				LIMIT 100`)
 		}

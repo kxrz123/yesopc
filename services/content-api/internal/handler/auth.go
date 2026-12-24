@@ -26,6 +26,7 @@ type loginReq struct {
 type userInfo struct {
 	ID       string `json:"id"`
 	Username string `json:"username"`
+	IsAdmin  bool   `json:"is_admin"`
 }
 
 type loginResp struct {
@@ -68,6 +69,27 @@ func AuthUserID(r *http.Request, svcCtx *svc.ServiceContext) (string, bool) {
 		WHERE token_hash = $1 AND expires_at > now()`,
 		th).Scan(&uid)
 	if err != nil {
+		return "", false
+	}
+	var disabled bool
+	err = svcCtx.DB.QueryRowContext(r.Context(), `
+		SELECT COALESCE(disabled, false) FROM users WHERE id = $1::uuid`, uid).Scan(&disabled)
+	if err != nil || disabled {
+		return "", false
+	}
+	return uid, true
+}
+
+// AuthAdminID 校验当前会话是否为未停用的管理员
+func AuthAdminID(r *http.Request, svcCtx *svc.ServiceContext) (string, bool) {
+	uid, ok := AuthUserID(r, svcCtx)
+	if !ok {
+		return "", false
+	}
+	var isAdmin bool
+	err := svcCtx.DB.QueryRowContext(r.Context(), `
+		SELECT COALESCE(is_admin, false) FROM users WHERE id = $1::uuid`, uid).Scan(&isAdmin)
+	if err != nil || !isAdmin {
 		return "", false
 	}
 	return uid, true
@@ -148,9 +170,11 @@ func LoginHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 		var userID, hash string
+		var disabled, isAdmin bool
 		err := svcCtx.DB.QueryRowContext(r.Context(), `
-			SELECT id::text, COALESCE(password_hash, '') FROM users WHERE username = $1`,
-			u).Scan(&userID, &hash)
+			SELECT id::text, COALESCE(password_hash, ''), COALESCE(disabled, false), COALESCE(is_admin, false)
+			FROM users WHERE username = $1`,
+			u).Scan(&userID, &hash, &disabled, &isAdmin)
 		if err == sql.ErrNoRows {
 			writeErr(w, http.StatusUnauthorized, "用户名或密码错误")
 			return
@@ -165,6 +189,10 @@ func LoginHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 		}
 		if err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(p)); err != nil {
 			writeErr(w, http.StatusUnauthorized, "用户名或密码错误")
+			return
+		}
+		if disabled {
+			writeErr(w, http.StatusForbidden, "账号已停用")
 			return
 		}
 		rawToken, err := generateSessionToken()
@@ -186,6 +214,7 @@ func LoginHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 		resp.Token = rawToken
 		resp.User.ID = userID
 		resp.User.Username = u
+		resp.User.IsAdmin = isAdmin
 		writeJSON(w, http.StatusOK, resp)
 	}
 }
@@ -221,12 +250,13 @@ func MeHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 		var username string
+		var isAdmin bool
 		err := svcCtx.DB.QueryRowContext(r.Context(), `
-			SELECT username FROM users WHERE id = $1::uuid`, uid).Scan(&username)
+			SELECT username, COALESCE(is_admin, false) FROM users WHERE id = $1::uuid`, uid).Scan(&username, &isAdmin)
 		if err != nil {
 			writeErr(w, http.StatusInternalServerError, err.Error())
 			return
 		}
-		writeJSON(w, http.StatusOK, userInfo{ID: uid, Username: username})
+		writeJSON(w, http.StatusOK, userInfo{ID: uid, Username: username, IsAdmin: isAdmin})
 	}
 }

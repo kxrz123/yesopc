@@ -76,6 +76,9 @@ export const LoginPage: React.FC = () => {
               if (!token) {
                 throw new Error('登录成功但未返回 token');
               }
+              if (!data?.user?.is_admin) {
+                throw new Error('该账号没有管理员权限');
+              }
               localStorage.setItem(AUTH_KEY, '1');
               localStorage.setItem(AUTH_TOKEN_KEY, token);
               Message.success('登录成功');
@@ -94,7 +97,7 @@ export const LoginPage: React.FC = () => {
           <Row justify="space-between" align="center" style={{ marginBottom: 16 }}>
             <Col>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                使用 content-api 账号密码登录
+                仅管理员账号可以登录后台
               </Text>
             </Col>
           </Row>

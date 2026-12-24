@@ -57,9 +57,9 @@ type saveReq struct {
 }
 
 type messageReq struct {
-	UserID         string `json:"user_id"`
-	Text           string `json:"text"`
-	OpportunityID  string `json:"opportunity_id"`
+	UserID        string `json:"user_id"`
+	Text          string `json:"text"`
+	OpportunityID string `json:"opportunity_id"`
 }
 
 func requireUser(w http.ResponseWriter, r *http.Request, svcCtx *svc.ServiceContext) (string, bool) {
@@ -220,6 +220,17 @@ func ToggleLikeHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			writeErr(w, http.StatusBadRequest, "note_id 必填")
 			return
 		}
+		var noteOK bool
+		if err := svcCtx.DB.QueryRowContext(r.Context(), `
+			SELECT EXISTS(SELECT 1 FROM notes WHERE id = $1::uuid AND visibility = 'public' AND COALESCE(hidden, false) = false)`,
+			noteID).Scan(&noteOK); err != nil {
+			writeErr(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		if !noteOK {
+			writeErr(w, http.StatusNotFound, "动态不存在")
+			return
+		}
 		var exists bool
 		if err := svcCtx.DB.QueryRowContext(r.Context(), `
 			SELECT EXISTS(SELECT 1 FROM note_likes WHERE user_id = $1::uuid AND note_id = $2::uuid)`,
@@ -269,8 +280,9 @@ func CreateCommentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 		var vis string
-		err := svcCtx.DB.QueryRowContext(r.Context(), `SELECT visibility FROM notes WHERE id = $1::uuid`, req.NoteID).Scan(&vis)
-		if err == sql.ErrNoRows || vis != "public" {
+		var hidden bool
+		err := svcCtx.DB.QueryRowContext(r.Context(), `SELECT visibility, COALESCE(hidden, false) FROM notes WHERE id = $1::uuid`, req.NoteID).Scan(&vis, &hidden)
+		if err == sql.ErrNoRows || vis != "public" || hidden {
 			writeErr(w, http.StatusNotFound, "动态不存在")
 			return
 		}
@@ -383,13 +395,13 @@ func saveTargetOK(svcCtx *svc.ServiceContext, r *http.Request, kind, id string) 
 	var q string
 	switch kind {
 	case "post":
-		q = `SELECT EXISTS(SELECT 1 FROM notes WHERE id = $1::uuid AND visibility = 'public')`
+		q = `SELECT EXISTS(SELECT 1 FROM notes WHERE id = $1::uuid AND visibility = 'public' AND COALESCE(hidden, false) = false)`
 	case "article":
-		q = `SELECT EXISTS(SELECT 1 FROM articles WHERE id = $1::uuid AND status = 'published')`
+		q = `SELECT EXISTS(SELECT 1 FROM articles WHERE id = $1::uuid AND status = 'published' AND COALESCE(hidden, false) = false)`
 	case "project":
-		q = `SELECT EXISTS(SELECT 1 FROM projects WHERE id = $1::uuid)`
+		q = `SELECT EXISTS(SELECT 1 FROM projects WHERE id = $1::uuid AND COALESCE(hidden, false) = false)`
 	case "opportunity":
-		q = `SELECT EXISTS(SELECT 1 FROM opportunities WHERE id = $1::uuid)`
+		q = `SELECT EXISTS(SELECT 1 FROM opportunities WHERE id = $1::uuid AND COALESCE(hidden, false) = false)`
 	default:
 		return false
 	}

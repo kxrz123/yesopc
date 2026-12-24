@@ -40,11 +40,22 @@ func main() {
 	if c.SupabaseKey == "" {
 		c.SupabaseKey = os.Getenv("SUPABASE_SERVICE_ROLE_KEY")
 	}
+	if c.AdminUsernames == "" {
+		c.AdminUsernames = os.Getenv("ADMIN_USERNAMES")
+	}
+	if c.AdminBootstrapUser == "" {
+		c.AdminBootstrapUser = os.Getenv("ADMIN_BOOTSTRAP_USERNAME")
+	}
+	if c.AdminBootstrapPassword == "" {
+		c.AdminBootstrapPassword = os.Getenv("ADMIN_BOOTSTRAP_PASSWORD")
+	}
 
 	// .env / 编辑器可能带入首尾换行或引号，导致 pgx 解析 URI 失败
 	c.DataSource = normalizeDatabaseURL(c.DataSource)
 	c.DefaultNotesUser = strings.TrimSpace(c.DefaultNotesUser)
 	c.CORSAllowOrigin = strings.TrimSpace(c.CORSAllowOrigin)
+	c.AdminUsernames = strings.TrimSpace(c.AdminUsernames)
+	c.AdminBootstrapUser = strings.TrimSpace(c.AdminBootstrapUser)
 
 	ctx, err := svc.NewServiceContext(c)
 	if err != nil {
@@ -53,6 +64,12 @@ func main() {
 	defer func() { _ = ctx.DB.Close() }()
 
 	if err := handler.MigrateCommunity(ctx.DB); err != nil {
+		log.Fatal(err)
+	}
+	if err := handler.PromoteAdmins(ctx.DB, c.AdminUsernames); err != nil {
+		log.Fatal(err)
+	}
+	if err := handler.EnsureBootstrapAdmin(ctx.DB, c.AdminBootstrapUser, c.AdminBootstrapPassword); err != nil {
 		log.Fatal(err)
 	}
 

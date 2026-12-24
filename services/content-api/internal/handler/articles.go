@@ -139,7 +139,7 @@ func ListArticlesHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 						articles.updated_at
 					FROM articles
 					LEFT JOIN users ON articles.user_id = users.id
-					WHERE articles.status = 'published' AND articles.user_id = $1::uuid
+					WHERE articles.status = 'published' AND COALESCE(articles.hidden, false) = false AND articles.user_id = $1::uuid
 					ORDER BY articles.created_at DESC
 					LIMIT $2 OFFSET $3`, authorID, pageSize, offset)
 			} else {
@@ -161,7 +161,7 @@ func ListArticlesHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 						articles.updated_at
 					FROM articles
 					LEFT JOIN users ON articles.user_id = users.id
-					WHERE articles.status = 'published'
+					WHERE articles.status = 'published' AND COALESCE(articles.hidden, false) = false
 					ORDER BY articles.created_at DESC
 					LIMIT $1 OFFSET $2`, pageSize, offset)
 			}
@@ -228,9 +228,9 @@ func ListArticlesHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 				SELECT count(*) FROM articles WHERE status = 'draft' AND user_id = $1::uuid`, draftUID).Scan(&total)
 		case "published":
 			if authorID != "" {
-				err = svcCtx.DB.QueryRowContext(r.Context(), `SELECT count(*) FROM articles WHERE status = 'published' AND user_id = $1::uuid`, authorID).Scan(&total)
+				err = svcCtx.DB.QueryRowContext(r.Context(), `SELECT count(*) FROM articles WHERE status = 'published' AND COALESCE(hidden, false) = false AND user_id = $1::uuid`, authorID).Scan(&total)
 			} else {
-				err = svcCtx.DB.QueryRowContext(r.Context(), `SELECT count(*) FROM articles WHERE status = 'published'`).Scan(&total)
+				err = svcCtx.DB.QueryRowContext(r.Context(), `SELECT count(*) FROM articles WHERE status = 'published' AND COALESCE(hidden, false) = false`).Scan(&total)
 			}
 		default:
 			if authorID != "" {
