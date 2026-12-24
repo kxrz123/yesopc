@@ -5,8 +5,6 @@ import {
   IconBook,
   IconCalendar,
   IconCommon,
-  IconEdit,
-  IconFile,
   IconFire,
   IconFolder,
   IconMessage,
@@ -28,8 +26,6 @@ const menuItems = [
   { path: '/manage/opportunities', label: '机会', icon: <IconCalendar /> },
   { path: '/manage/comments', label: '评论', icon: <IconMessage /> },
   { path: '/manage/articles', label: '文章', icon: <IconBook /> },
-  { path: '/notes', label: '发布动态', icon: <IconEdit /> },
-  { path: '/articles', label: '发布文章', icon: <IconFile /> },
   { path: '/files', label: '文件', icon: <IconFolder /> },
   { path: '/notifications', label: '通知', icon: <IconNotification /> },
 ] as const;
@@ -42,8 +38,6 @@ const pageMeta: Record<string, { title: string; desc: string }> = {
   '/manage/opportunities': { title: '机会审核', desc: '查看并隐藏社区机会' },
   '/manage/comments': { title: '评论审核', desc: '查看并隐藏社区评论' },
   '/manage/articles': { title: '文章审核', desc: '查看并隐藏社区文章' },
-  '/notes': { title: '发布动态', desc: '发布和管理后台动态内容' },
-  '/articles': { title: '发布文章', desc: '编写、保存和发布文章' },
   '/files': { title: '文件', desc: '查看后台文件列表' },
   '/notifications': { title: '通知', desc: '查看后台通知' },
 };

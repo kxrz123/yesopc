@@ -3,9 +3,7 @@ import ReactDOM from 'react-dom/client';
 import '@arco-design/web-react/dist/css/arco.css';
 import './styles.css';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
-import { SocialNotesPage } from './pages/SocialNotesPage';
 import { LoginPage } from './pages/LoginPage';
-import { ArticlesPage } from './pages/ArticlesPage';
 import { NotificationsPage } from './pages/NotificationsPage';
 import { FilesPage } from './pages/FilesPage';
 import { ContentManagePage, DashboardPage, UsersPage } from './pages/ModerationPage';
@@ -91,8 +89,8 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
             <Route path="/manage/opportunities" element={<ContentManagePage type="opportunity" title="机会" />} />
             <Route path="/manage/comments" element={<ContentManagePage type="comment" title="评论" />} />
             <Route path="/manage/articles" element={<ContentManagePage type="article" title="文章" />} />
-            <Route path="/notes" element={<SocialNotesPage />} />
-            <Route path="/articles" element={<ArticlesPage />} />
+            <Route path="/notes" element={<Navigate to="/manage/notes" replace />} />
+            <Route path="/articles" element={<Navigate to="/manage/articles" replace />} />
             <Route path="/files" element={<FilesPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
           </Route>
