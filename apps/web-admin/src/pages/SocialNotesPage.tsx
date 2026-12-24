@@ -16,33 +16,21 @@ import dayjs from 'dayjs';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {
-  IconApps,
   IconFile,
-  IconArchive,
-  IconIdcard,
-  IconLanguage,
-  IconPalette,
   IconUpload,
   IconLink,
   IconLocation,
   IconMoreVertical,
   IconFullscreen,
   IconFullscreenExit,
-  IconEdit,
-  IconFire,
-  IconNotification,
-  IconUser,
   IconSearch,
   IconPlus,
   IconEmpty,
-  IconSettings,
-  IconExport,
   IconRight,
 } from '@arco-design/web-react/icon';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { AdminRail } from '../AdminRail';
 
 const Option = Select.Option;
-const AUTH_KEY = 'yesopc_admin_logged_in';
 const AUTH_TOKEN_KEY = 'yesopc_admin_token';
 const DRAFT_KEY = 'yesopc_article_draft';
 const calendarLocale = {
@@ -79,9 +67,6 @@ const formatRelativeTime = (iso: string) => {
 };
 
 export const SocialNotesPage: React.FC = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const pathname = location.pathname;
   const [isArticleEditorOpen, setIsArticleEditorOpen] = React.useState(false);
   const [articleHtml, setArticleHtml] = React.useState('');
   const [articleTitle, setArticleTitle] = React.useState('');
@@ -334,62 +319,6 @@ export const SocialNotesPage: React.FC = () => {
     await saveArticleToDB('draft');
   };
 
-  const onMenuClick = (key: string) => {
-    if (key === 'logout') {
-      localStorage.removeItem(AUTH_KEY);
-      localStorage.removeItem(AUTH_TOKEN_KEY);
-      Message.success('已退出登录');
-      navigate('/login');
-    }
-  };
-
-  const profileMenu = (
-    <Menu
-      className="rail-avatar-menu"
-      style={{ width: 220 }}
-    >
-      <Menu.Item key="profile">
-        <IconIdcard style={{ marginRight: 10 }} />
-        个人资料
-      </Menu.Item>
-      <Menu.Item key="archive">
-        <IconArchive style={{ marginRight: 10 }} />
-        已归档
-      </Menu.Item>
-      <Menu.Item key="language">
-        <span className="rail-menu-title-with-arrow">
-          <span>
-            <IconLanguage style={{ marginRight: 10 }} />
-            语言
-          </span>
-          <IconRight />
-        </span>
-      </Menu.Item>
-      <Menu.Item key="theme">
-        <span className="rail-menu-title-with-arrow">
-          <span>
-            <IconPalette style={{ marginRight: 10 }} />
-            主题
-          </span>
-          <IconRight />
-        </span>
-      </Menu.Item>
-      <Menu.Item key="settings">
-        <IconSettings style={{ marginRight: 10 }} />
-        设置
-      </Menu.Item>
-      <Menu.Item
-        key="logout"
-        onClick={() => {
-          onMenuClick('logout');
-        }}
-      >
-        <IconExport style={{ marginRight: 10 }} />
-        退出登录
-      </Menu.Item>
-    </Menu>
-  );
-
   const onAddMenuClick = (key: string) => {
     if (key === 'upload') Message.info('触发：上传（mock）');
     if (key === 'link') Message.info('触发：链接备忘录（mock）');
@@ -450,59 +379,7 @@ export const SocialNotesPage: React.FC = () => {
 
   return (
     <div className="admin-page">
-      <aside className="admin-rail">
-        <div className="rail-top">
-          <button
-            className={`rail-btn ${pathname === '/notes' ? 'rail-btn-active' : ''}`}
-            type="button"
-            title="首页"
-            onClick={() => navigate('/')}
-          >
-            <IconApps style={{ fontSize: 22 }} />
-          </button>
-          <button
-            className={`rail-btn ${pathname === '/files' ? 'rail-btn-active' : ''}`}
-            type="button"
-            title="文件"
-            onClick={() => navigate('/files')}
-          >
-            <IconFile style={{ fontSize: 22 }} />
-          </button>
-          <button className={`rail-btn ${pathname === '/notes' ? 'rail-btn-active' : ''}`} type="button" title="动态" onClick={() => navigate('/notes')}>
-            <IconFire style={{ fontSize: 22 }} />
-          </button>
-          <button
-            className={`rail-btn ${pathname === '/articles' ? 'rail-btn-active' : ''}`}
-            type="button"
-            title="编辑"
-            onClick={() => navigate('/articles')}
-          >
-            <IconEdit style={{ fontSize: 22 }} />
-          </button>
-          <button
-            className={`rail-btn ${pathname === '/notifications' ? 'rail-btn-active' : ''}`}
-            type="button"
-            title="通知"
-            onClick={() => navigate('/notifications')}
-          >
-            <IconNotification style={{ fontSize: 22 }} />
-          </button>
-        </div>
-        <div className="rail-avatar-anchor">
-          <Dropdown
-            trigger="click"
-            droplist={profileMenu}
-            position="tr"
-            getPopupContainer={(node) =>
-              (node.closest('.rail-avatar-anchor') as Element) || document.body
-            }
-          >
-            <button className="rail-btn rail-bottom" type="button" title="我的">
-              <IconUser style={{ fontSize: 22 }} />
-            </button>
-          </Dropdown>
-        </div>
-      </aside>
+      <AdminRail />
 
       <aside className="admin-sidebar">
         <div className="sidebar-search">

@@ -58,6 +58,10 @@ body {
   color: #4e5969;
 }
 
+.admin-page.moderation-shell {
+  grid-template-columns: 56px 1fr;
+}
+
 .moderation-page {
   height: 100vh;
   padding: 24px 28px 40px;

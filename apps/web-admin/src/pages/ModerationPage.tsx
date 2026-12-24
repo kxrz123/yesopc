@@ -1,7 +1,7 @@
 import React from 'react';
-import { Button, Input, Message, Space, Table, Tabs, Tag } from '@arco-design/web-react';
-import { useNavigate } from 'react-router-dom';
-import { apiUrl, authHeaders, clearAdminSession } from '../auth';
+import { Button, Input, Message, Table, Tabs, Tag } from '@arco-design/web-react';
+import { AdminRail } from '../AdminRail';
+import { apiUrl, authHeaders } from '../auth';
 
 type Overview = {
   users: number;
@@ -58,7 +58,6 @@ async function readError(res: Response) {
 }
 
 export const ModerationPage: React.FC = () => {
-  const navigate = useNavigate();
   const [tab, setTab] = React.useState<(typeof tabs)[number]['key']>('overview');
   const [keyword, setKeyword] = React.useState('');
   const [loading, setLoading] = React.useState(false);
@@ -133,23 +132,14 @@ export const ModerationPage: React.FC = () => {
   };
 
   return (
-    <div className="moderation-page">
+    <div className="admin-page moderation-shell">
+      <AdminRail />
+      <main className="moderation-page">
       <header className="moderation-top">
         <div>
           <strong>YesOPC 管理后台</strong>
           <span>社区审核</span>
         </div>
-        <Space>
-          <Button onClick={() => navigate('/notes')}>内容发布</Button>
-          <Button
-            onClick={() => {
-              clearAdminSession();
-              navigate('/login');
-            }}
-          >
-            退出
-          </Button>
-        </Space>
       </header>
       <Tabs activeTab={tab} onChange={(key) => setTab(key as typeof tab)}>
         {tabs.map((item) => (
@@ -251,6 +241,7 @@ export const ModerationPage: React.FC = () => {
           ]}
         />
       )}
+      </main>
     </div>
   );
 };

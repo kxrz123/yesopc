@@ -3,34 +3,16 @@ import {
   Calendar,
   Card,
   Button,
-  Dropdown,
   Input,
-  Menu,
   Message,
   Tag,
 } from '@arco-design/web-react';
-import { Empty } from '@arco-design/web-react';
 import {
-  IconApps,
-  IconArchive,
-  IconEdit,
-  IconExport,
   IconFile,
-  IconFire,
-  IconIdcard,
-  IconLanguage,
-  IconLink,
-  IconLocation,
-  IconNotification,
-  IconPalette,
-  IconRight,
   IconSearch,
-  IconUser,
   IconEmpty,
 } from '@arco-design/web-react/icon';
-import { useLocation, useNavigate } from 'react-router-dom';
-
-const AUTH_KEY = 'yesopc_admin_logged_in';
+import { AdminRail } from '../AdminRail';
 
 type FileItem = {
   id: string;
@@ -50,10 +32,6 @@ const calendarLocale = {
 const mockFiles: FileItem[] = [];
 
 export const FilesPage: React.FC = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const pathname = location.pathname;
-
   const [files] = React.useState<FileItem[]>(mockFiles);
   const [keyword, setKeyword] = React.useState('');
 
@@ -63,108 +41,9 @@ export const FilesPage: React.FC = () => {
     return files.filter((f) => f.name.toLowerCase().includes(kw));
   }, [files, keyword]);
 
-  const profileMenu = (
-    <Menu className="rail-avatar-menu" style={{ width: 220 }}>
-      <Menu.Item key="profile">
-        <IconIdcard style={{ marginRight: 10 }} />
-        个人资料
-      </Menu.Item>
-      <Menu.Item key="archive">
-        <IconArchive style={{ marginRight: 10 }} />
-        已归档
-      </Menu.Item>
-      <Menu.Item key="language">
-        <span className="rail-menu-title-with-arrow">
-          <span>
-            <IconLanguage style={{ marginRight: 10 }} />
-            语言
-          </span>
-          <IconRight />
-        </span>
-      </Menu.Item>
-      <Menu.Item key="theme">
-        <span className="rail-menu-title-with-arrow">
-          <span>
-            <IconPalette style={{ marginRight: 10 }} />
-            主题
-          </span>
-          <IconRight />
-        </span>
-      </Menu.Item>
-      <Menu.Item key="settings">
-        <IconPalette style={{ marginRight: 10 }} />
-        设置
-      </Menu.Item>
-      <Menu.Item
-        key="logout"
-        onClick={() => {
-          localStorage.removeItem(AUTH_KEY);
-          Message.success('已退出登录');
-          navigate('/login');
-        }}
-      >
-        <IconExport style={{ marginRight: 10 }} />
-        退出登录
-      </Menu.Item>
-    </Menu>
-  );
-
   return (
     <div className="admin-page">
-      <aside className="admin-rail">
-        <div className="rail-top">
-          <button
-            className={`rail-btn ${pathname === '/notes' ? 'rail-btn-active' : ''}`}
-            type="button"
-            title="首页"
-            onClick={() => navigate('/')}
-          >
-            <IconApps style={{ fontSize: 22 }} />
-          </button>
-          <button
-            className={`rail-btn ${pathname === '/files' ? 'rail-btn-active' : ''}`}
-            type="button"
-            title="文件"
-            onClick={() => navigate('/files')}
-          >
-            <IconFile style={{ fontSize: 22 }} />
-          </button>
-          <button className="rail-btn" type="button" title="动态" onClick={() => navigate('/notes')}>
-            <IconFire style={{ fontSize: 22 }} />
-          </button>
-          <button
-            className={`rail-btn ${pathname === '/articles' ? 'rail-btn-active' : ''}`}
-            type="button"
-            title="编辑"
-            onClick={() => navigate('/articles')}
-          >
-            <IconEdit style={{ fontSize: 22 }} />
-          </button>
-          <button
-            className={`rail-btn ${pathname === '/notifications' ? 'rail-btn-active' : ''}`}
-            type="button"
-            title="通知"
-            onClick={() => navigate('/notifications')}
-          >
-            <IconNotification style={{ fontSize: 22 }} />
-          </button>
-        </div>
-
-        <div className="rail-avatar-anchor">
-          <Dropdown
-            trigger="click"
-            droplist={profileMenu}
-            position="tr"
-            getPopupContainer={(node) =>
-              (node.closest('.rail-avatar-anchor') as Element) || document.body
-            }
-          >
-            <button className="rail-btn rail-bottom" type="button" title="我的">
-              <IconUser style={{ fontSize: 22 }} />
-            </button>
-          </Dropdown>
-        </div>
-      </aside>
+      <AdminRail />
 
       <aside className="admin-sidebar">
         <div className="sidebar-search">
