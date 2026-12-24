@@ -5,7 +5,6 @@ import './styles.css';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { LoginPage } from './pages/LoginPage';
 import { NotificationsPage } from './pages/NotificationsPage';
-import { FilesPage } from './pages/FilesPage';
 import { ContentManagePage, DashboardPage, UsersPage } from './pages/ModerationPage';
 import { AdminShell } from './AdminShell';
 import { clearAdminSession, fetchAdminMe } from './auth';
@@ -91,7 +90,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
             <Route path="/manage/articles" element={<ContentManagePage type="article" title="文章" />} />
             <Route path="/notes" element={<Navigate to="/manage/notes" replace />} />
             <Route path="/articles" element={<Navigate to="/manage/articles" replace />} />
-            <Route path="/files" element={<FilesPage />} />
+            <Route path="/files" element={<Navigate to="/" replace />} />
             <Route path="/notifications" element={<NotificationsPage />} />
           </Route>
         </Route>
