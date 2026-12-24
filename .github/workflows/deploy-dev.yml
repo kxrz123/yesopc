@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      # 默认 ECS 部署目录（如需改目录，可直接改这里）
       API_DIR: /opt/yesopc.com/services/content-api
-      WEB_DIR: /var/www/yesopc.com/web-admin
+      WEB_SITE_DIR: /var/www/yesopc.com/web-site
+      WEB_ADMIN_DIR: /var/www/yesopc.com/web-admin
 
     steps:
       - name: checkout
@@ -42,13 +42,20 @@ jobs:
           # 让 web-admin 同源访问 /api/*（由 nginx 反代到 content-api），因此 VITE_API_BASE 保持空
           VITE_API_BASE= npm run build
 
+      - name: build web-site (Vite)
+        run: |
+          cd apps/web-site
+          npm ci
+          npm run build
+
       - name: package artifacts
         run: |
           rm -rf .deploy
-          mkdir -p .deploy/api .deploy/web
+          mkdir -p .deploy/api .deploy/web-site .deploy/web-admin
           cp services/content-api/content-api .deploy/api/
           cp services/content-api/etc/content-api.yaml .deploy/api/
-          cp -r apps/web-admin/dist/* .deploy/web/
+          cp -r apps/web-site/dist/* .deploy/web-site/
+          cp -r apps/web-admin/dist/* .deploy/web-admin/
           tar czf deploy.tgz -C .deploy .
 
       - name: prepare SSH key file
@@ -83,7 +90,8 @@ jobs:
             set -e
 
             API_DIR="/opt/yesopc.com/services/content-api"
-            WEB_DIR="/var/www/yesopc.com/web-admin"
+            WEB_SITE_DIR="/var/www/yesopc.com/web-site"
+            WEB_ADMIN_DIR="/var/www/yesopc.com/web-admin"
 
             DEPLOY_DIR="/tmp/yesopc-deploy"
             rm -rf "$DEPLOY_DIR"
@@ -95,22 +103,27 @@ jobs:
             install -m 0755 "$DEPLOY_DIR/api/content-api" "$API_DIR/content-api"
             install -m 0644 "$DEPLOY_DIR/api/content-api.yaml" "$API_DIR/etc/content-api.yaml"
 
-            # 2) 替换 web-admin 静态站点
-            mkdir -p "$WEB_DIR"
-            rm -rf "${WEB_DIR:?}/"*
-            cp -r "$DEPLOY_DIR/web/"* "$WEB_DIR/"
+            # 2) 替换 web-site 静态站点
+            mkdir -p "$WEB_SITE_DIR"
+            rm -rf "${WEB_SITE_DIR:?}/"*
+            cp -r "$DEPLOY_DIR/web-site/"* "$WEB_SITE_DIR/"
 
-            # 3) systemd 重启后端
+            # 3) 替换 web-admin 静态站点
+            mkdir -p "$WEB_ADMIN_DIR"
+            rm -rf "${WEB_ADMIN_DIR:?}/"*
+            cp -r "$DEPLOY_DIR/web-admin/"* "$WEB_ADMIN_DIR/"
+
+            # 4) systemd 重启后端
             if systemctl list-units --type=service | grep -q '^content-api\.service'; then
               sudo systemctl restart content-api.service
             else
               sudo systemctl restart content-api || true
             fi
 
-            # 4) nginx reload（若存在）
+            # 5) nginx reload（若存在）
             sudo systemctl reload nginx || true
 
-            # 5) 简单健康检查（给服务预留启动时间，避免刚重启时瞬时失败）
+            # 6) 健康检查：API 与官网首页
             if command -v curl >/dev/null 2>&1; then
               ok=0
               for i in $(seq 1 15); do
@@ -124,7 +137,10 @@ jobs:
                 echo "health check failed after waiting 30s"
                 exit 1
               fi
+              if ! grep -q '一人公司创业者社区' "$WEB_SITE_DIR/index.html"; then
+                echo "web-site index.html was not updated"
+                exit 1
+              fi
             fi
 
             rm -f /tmp/deploy.tgz
-
