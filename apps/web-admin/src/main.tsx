@@ -2,16 +2,17 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import '@arco-design/web-react/dist/css/arco.css';
 import './styles.css';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { SocialNotesPage } from './pages/SocialNotesPage';
 import { LoginPage } from './pages/LoginPage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { NotificationsPage } from './pages/NotificationsPage';
 import { FilesPage } from './pages/FilesPage';
-import { ModerationPage } from './pages/ModerationPage';
+import { ContentManagePage, DashboardPage, UsersPage } from './pages/ModerationPage';
+import { AdminShell } from './AdminShell';
 import { clearAdminSession, fetchAdminMe } from './auth';
 
-const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const ProtectedRoute: React.FC = () => {
   const [state, setState] = React.useState<'loading' | 'ok' | 'no'>('loading');
 
   React.useEffect(() => {
@@ -43,7 +44,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   if (state === 'no') {
     return <Navigate to="/login" replace />;
   }
-  return <>{children}</>;
+  return <Outlet />;
 };
 
 const LoginRoute: React.FC = () => {
@@ -76,47 +77,26 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <BrowserRouter basename="/admin">
       <Routes>
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <ModerationPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/notes"
-          element={
-            <ProtectedRoute>
-              <SocialNotesPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/articles"
-          element={
-            <ProtectedRoute>
-              <ArticlesPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/notifications"
-          element={
-            <ProtectedRoute>
-              <NotificationsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/files"
-          element={
-            <ProtectedRoute>
-              <FilesPage />
-            </ProtectedRoute>
-          }
-        />
         <Route path="/login" element={<LoginRoute />} />
+        <Route
+          element={
+            <ProtectedRoute />
+          }
+        >
+          <Route element={<AdminShell />}>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/users" element={<UsersPage />} />
+            <Route path="/manage/notes" element={<ContentManagePage type="note" title="动态" />} />
+            <Route path="/manage/projects" element={<ContentManagePage type="project" title="项目" />} />
+            <Route path="/manage/opportunities" element={<ContentManagePage type="opportunity" title="机会" />} />
+            <Route path="/manage/comments" element={<ContentManagePage type="comment" title="评论" />} />
+            <Route path="/manage/articles" element={<ContentManagePage type="article" title="文章" />} />
+            <Route path="/notes" element={<SocialNotesPage />} />
+            <Route path="/articles" element={<ArticlesPage />} />
+            <Route path="/files" element={<FilesPage />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
+          </Route>
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

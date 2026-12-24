@@ -1,53 +1,125 @@
+:root {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  color: #111827;
+  background: #f4f7fb;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 html,
 body,
 #root {
   margin: 0;
-  padding: 0;
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui,
-    -system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  background-color: #f3f4f6;
-  /* 隐藏页面级滚动条；容器滚动由内部 overflow 决定 */
-  overflow: hidden;
+  min-width: 1280px;
+  background:
+    radial-gradient(circle at top left, rgba(10, 132, 255, 0.14), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, #f2f5fb 100%);
 }
 
-/* 隐藏所有可见滚动条（不禁止滚动，用于彻底消除你看到的“下拉/整页滚动条”） */
-* {
-  scrollbar-width: none; /* Firefox */
-}
-*::-webkit-scrollbar {
-  width: 0 !important;
-  height: 0 !important;
-  background: transparent !important;
+.admin-shell {
+  min-height: 100vh;
+  background: transparent;
 }
 
-/* 兜底：对常见滚动容器单独隐藏，避免某些组件/浏览器实现下全局 * 规则没覆盖 */
-.admin-content::-webkit-scrollbar,
-.admin-sidebar::-webkit-scrollbar,
-.note-list::-webkit-scrollbar,
-.notification-list::-webkit-scrollbar,
-.article-editor::-webkit-scrollbar {
-  width: 0 !important;
-  height: 0 !important;
-  background: transparent !important;
-}
-
-.admin-content::-webkit-scrollbar-thumb,
-.admin-sidebar::-webkit-scrollbar-thumb,
-.note-list::-webkit-scrollbar-thumb,
-.notification-list::-webkit-scrollbar-thumb,
-.article-editor::-webkit-scrollbar-thumb {
-  background: transparent !important;
-}
-
-.admin-page {
+.login-page {
+  min-height: 100vh;
   display: grid;
-  grid-template-columns: 56px 340px 1fr;
-  height: 100vh;
-  background: #f7f8fa;
+  place-items: center;
+  padding: 32px;
+}
+
+.login-card {
+  width: 480px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 24px 80px rgba(10, 132, 255, 0.12);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.admin-sider {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(18px);
+  border-right: 1px solid rgba(15, 23, 42, 0.06);
+  padding: 20px 14px;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 20px;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  object-fit: cover;
+  padding: 4px;
+  background: rgba(248, 250, 252, 0.92);
+  box-shadow: 0 14px 30px rgba(10, 132, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  color: #111827;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.admin-header {
+  height: auto;
+  margin: 20px 20px 0;
+  padding: 20px 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-paragraph {
+  margin-top: 6px;
+  color: #6b7280;
+}
+
+.admin-content {
+  padding: 20px;
+}
+
+.content-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card-spacing {
+  margin-top: 16px;
 }
 
 .moderation-loading {
@@ -58,67 +130,6 @@ body {
   color: #4e5969;
 }
 
-.admin-page.moderation-shell {
-  grid-template-columns: 56px 1fr;
-}
-
-.moderation-page {
-  height: 100vh;
-  padding: 24px 28px 40px;
-  background: #f7f8fa;
-  overflow: auto;
-}
-
-.moderation-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.moderation-top strong {
-  display: block;
-  font-size: 20px;
-}
-
-.moderation-top span {
-  color: #86909c;
-  font-size: 13px;
-}
-
-.moderation-toolbar {
-  display: flex;
-  gap: 12px;
-  margin: 8px 0 16px;
-}
-
-.moderation-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.moderation-card {
-  background: #fff;
-  border: 1px solid #e5e6eb;
-  border-radius: 12px;
-  padding: 18px 20px;
-}
-
-.moderation-card span,
-.moderation-card em {
-  display: block;
-  color: #86909c;
-  font-style: normal;
-}
-
-.moderation-card strong {
-  display: block;
-  font-size: 28px;
-  margin: 8px 0 4px;
-}
-
 .moderation-body {
   display: inline-block;
   max-width: 420px;
@@ -127,83 +138,18 @@ body {
   white-space: nowrap;
 }
 
-/* 让主列在 grid 里能按高度参与 flex/overflow 计算，避免子项 min-height:auto 撑破布局 */
+.admin-page {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  min-height: calc(100vh - 180px);
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
 .admin-page > main {
   min-height: 0;
-}
-
-.admin-rail {
-  border-right: 1px solid #e5e6eb;
-  background: #f6f7f9;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-}
-
-.rail-top {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.rail-btn {
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #6b7785;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 20px;
-}
-
-.rail-btn:hover {
-  background: #e9edf3;
-}
-
-.rail-btn-active {
-  background: #e9edf3;
-  color: #1d2129;
-}
-
-.rail-bottom {
-  margin-bottom: 4px;
-}
-
-.rail-avatar-anchor {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.rail-avatar-menu .arco-menu-inner {
-  padding: 6px;
-  background: #f3f4f6;
-}
-
-.rail-avatar-menu .arco-menu-item {
-  border-radius: 8px;
-  font-size: 14px;
-  color: #1d2129;
-}
-
-.rail-avatar-menu {
-  max-height: none;
-  overflow: visible;
-  background: #f3f4f6;
-}
-
-.rail-menu-title-with-arrow {
-  width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
 }
 
 .admin-sidebar {
@@ -481,11 +427,10 @@ body {
   gap: 6px;
 }
 
-.admin-content {
+.admin-feed {
   padding: 20px 32px;
   overflow: auto;
   box-sizing: border-box;
-  /* 在第三列内水平居中，避免内容贴左、右侧大块留白 */
   max-width: 720px;
   width: min(100%, 720px);
   margin-left: auto;

@@ -28,7 +28,6 @@ import {
   IconEmpty,
   IconRight,
 } from '@arco-design/web-react/icon';
-import { AdminRail } from '../AdminRail';
 
 const Option = Select.Option;
 const AUTH_TOKEN_KEY = 'yesopc_admin_token';
@@ -379,8 +378,6 @@ export const SocialNotesPage: React.FC = () => {
 
   return (
     <div className="admin-page">
-      <AdminRail />
-
       <aside className="admin-sidebar">
         <div className="sidebar-search">
           <Input
@@ -416,7 +413,7 @@ export const SocialNotesPage: React.FC = () => {
         </div>
       </aside>
 
-      <main className="admin-content admin-content-feed">
+      <main className="admin-feed admin-content-feed">
         <Card className="composer-card" bordered>
           <div className="composer-row">
             <Input.TextArea

@@ -28,7 +28,6 @@ import {
   IconRight,
   IconUpload,
 } from '@arco-design/web-react/icon';
-import { AdminRail } from '../AdminRail';
 
 const Option = Select.Option;
 const AUTH_TOKEN_KEY = 'yesopc_admin_token';
@@ -414,8 +413,6 @@ export const ArticlesPage: React.FC = () => {
 
   return (
     <div className="admin-page">
-      <AdminRail />
-
       <aside className="admin-sidebar">
         <div className="sidebar-search">
           <Input size="mini" allowClear prefix={<IconSearch />} placeholder="搜索备忘录" />
@@ -437,7 +434,7 @@ export const ArticlesPage: React.FC = () => {
         </div>
       </aside>
 
-      <main className="admin-content admin-content-feed">
+      <main className="admin-feed admin-content-feed">
         <Card className="composer-card" bordered>
           <div className="composer-row">
             <Input.TextArea

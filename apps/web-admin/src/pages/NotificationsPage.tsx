@@ -11,7 +11,6 @@ import {
   IconEmpty,
   IconSearch,
 } from '@arco-design/web-react/icon';
-import { AdminRail } from '../AdminRail';
 
 type Notif = {
   id: string;
@@ -82,8 +81,6 @@ export const NotificationsPage: React.FC = () => {
 
   return (
     <div className="admin-page">
-      <AdminRail />
-
       <aside className="admin-sidebar">
         <div className="sidebar-search">
           <Input size="mini" allowClear prefix={<IconSearch />} placeholder="搜索备忘录" />
@@ -105,7 +102,7 @@ export const NotificationsPage: React.FC = () => {
         </div>
       </aside>
 
-      <main className="admin-content">
+      <main className="admin-feed">
         <Card className="composer-card" bordered>
           <div className="notification-title" style={{ fontSize: 14, fontWeight: 600, marginBottom: 12 }}>
             通知
