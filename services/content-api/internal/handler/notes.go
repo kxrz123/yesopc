@@ -23,6 +23,9 @@ type noteRow struct {
 type createNoteReq struct {
 	ContentText string `json:"content_text"`
 	Visibility  string `json:"visibility"`
+	Title       string `json:"title"`
+	Topic       string `json:"topic"`
+	ProjectID   string `json:"project_id"`
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
@@ -150,6 +153,22 @@ func CreateNoteHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			writeErr(w, http.StatusBadRequest, "visibility 必须是 private 或 public")
 			return
 		}
+		title := clip(req.Title, 80)
+		topic := clip(req.Topic, 20)
+		var project any
+		if pid := strings.TrimSpace(req.ProjectID); pid != "" {
+			var exists bool
+			if err := svcCtx.DB.QueryRowContext(r.Context(), `
+				SELECT EXISTS(SELECT 1 FROM projects WHERE id = $1::uuid)`, pid).Scan(&exists); err != nil {
+				writeErr(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			if !exists {
+				writeErr(w, http.StatusBadRequest, "关联项目不存在")
+				return
+			}
+			project = pid
+		}
 
 		// 使用事务保证：notes / tags / note_tags 同步写入
 		tx, err := svcCtx.DB.BeginTx(r.Context(), nil)
@@ -161,15 +180,15 @@ func CreateNoteHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 
 		var n noteRow
 		if err := tx.QueryRowContext(r.Context(), `
-			INSERT INTO notes (user_id, content_text, visibility)
-			VALUES ($1::uuid, $2, $3)
+			INSERT INTO notes (user_id, content_text, visibility, title, topic, project_id)
+			VALUES ($1::uuid, $2, $3, $4, $5, $6)
 			RETURNING
 				id::text,
 				content_text,
 				visibility::text,
 				(SELECT COALESCE(username, '') FROM users WHERE users.id = $1::uuid),
 				created_at`,
-			uid, text, vis,
+			uid, text, vis, title, topic, project,
 		).Scan(&n.ID, &n.ContentText, &n.Visibility, &n.Author, &n.CreatedAt); err != nil {
 			writeErr(w, http.StatusInternalServerError, err.Error())
 			return

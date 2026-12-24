@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>纸飞机</title>
+  <defs>
+    <linearGradient id="p4" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#36AFFB"/>
+      <stop offset="1" stop-color="#2265EE"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#p4)" d="M0 0h64v64H0z"/>
+  <path d="m10 30 42-18-8 39-14-10-8 7 1-12z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m21 35 25-17-19 20-5 10z" fill="#A8E2FF"/>
+  <path d="m22 48 5-10 4 3z" fill="#77B2F2"/>
+</svg>

@@ -1,0 +1,238 @@
+/* 创作与个人空间。以容器宽度响应手机预览和窄窗口。 */
+.st-root {
+  --st-ink: var(--ink, #17233b);
+  --st-dim: var(--muted, #65738a);
+  --st-line: var(--line, #e2e8f0);
+  --st-brand: var(--blue, #2458e8);
+  --st-soft: #f1f6ff;
+  color: var(--st-ink);
+  container: studio / inline-size;
+  max-width: 1040px;
+  margin-inline: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.st-root :is(input, textarea, select, button) {font: inherit; color: inherit}
+.st-root :is(h1,h2,h3,p) {margin: 0}
+.st-root h1 {font-size: 26px; line-height: 1.35; letter-spacing: -.03em}
+.st-root h2 {font-size: 18px; line-height: 1.45; letter-spacing: -.02em}
+.st-root h3 {font-size: 15px; line-height: 1.55}
+.st-root :is(button, a) {cursor: pointer; text-decoration: none}
+.st-root :is(button, a):focus-visible {outline: 3px solid #7ca9ff; outline-offset: 3px}
+.st-root :is(button, a):disabled {cursor: not-allowed; opacity: .55}
+.st-root :where(input:not([type=checkbox],[type=file]), textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  line-height: 1.6;
+  border-radius: 9px;
+  border: 1px solid #d9e1ec;
+  padding: 10px 13px;
+  background: #fff;
+  font-size: 15px;
+}
+.st-root :is(input, textarea, select):focus {outline: 2px solid #a9caff; outline-offset: 1px; border-color: var(--st-brand)}
+.st-root :is(input,textarea)::placeholder {color: #8895a8}
+.st-root textarea {resize: vertical; min-height: 100px}
+.st-root .st-large {font-size: 21px !important; font-weight: 650; border: 0 !important; padding: 4px 0 !important}
+.st-root .st-body {resize: vertical; min-height: 210px; padding: 3px 0 !important; border: 0; line-height: 1.9; font-size: 16px}
+.st-root :is(.st-large,.st-body):focus {outline-offset: 5px}
+.st-root label {display: grid; gap: 7px; font-weight: 600; font-size: 14px}
+.st-root label :is(input,textarea,select) {font-weight: 400}
+.st-root .st-inline {display: flex; gap: 9px; align-items: center; font-weight: 400}
+.st-inline input {accent-color: var(--st-brand); width: 16px; height: 16px}
+.st-root .st-btn, .st-root .st-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: white;
+  min-height: 38px;
+  padding: 7px 15px;
+  border: 1px solid var(--st-line);
+  border-radius: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--st-ink);
+  line-height: 1.5;
+}
+.st-root .st-btn:hover {color: var(--st-brand); border-color: #adbef1; background: var(--st-soft)}
+.st-root .st-btn.st-primary {background: var(--st-brand); color: #fff; border-color: transparent}
+.st-root .st-btn.st-primary:hover {filter: brightness(.93)}
+.st-root .st-text {background: transparent; border: 0; color: var(--st-brand); padding-inline: 0}
+.st-root .st-text:hover {text-decoration: underline}
+.st-root .st-danger {color: #c02b3c}
+.st-root .st-muted {color: var(--st-dim); font-size: 13px; font-weight: 400}
+.st-root .st-small {font-size: 12px}
+.st-root .st-block {width: 100%}
+.st-root .st-end {margin-left: auto}
+.st-root .st-row {display: flex; gap: 12px; align-items: center}
+.st-root .st-wrap {flex-wrap: wrap}
+.st-root .st-grow {min-width: 0; flex: 1}
+.st-root .st-stack {display: flex; flex-direction: column; gap: 18px; min-width: 0}
+.st-root .st-split {display: grid; grid-template-columns: minmax(0,1fr) 290px; gap: 20px; align-items: start}
+.st-root .st-pair {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px}
+.st-root .st-panel {border: 1px solid var(--st-line); border-radius: 16px; padding: 24px; background: white; min-width: 0}
+.st-root .st-center {max-width: 680px; margin-inline: auto}
+.st-root .st-head {display: flex; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px}
+.st-root .st-divide {border-top: 1px solid var(--st-line); padding-top: 16px}
+.st-root .st-tabs {display: flex; align-items: center; gap: 24px; border-bottom: 1px solid var(--st-line)}
+.st-root .st-tab {font-weight: 560; display: inline-flex; align-items: center; justify-content: center; gap: 7px; position: relative; color: var(--st-dim); font-size: 15px; padding: 0 0 14px; border: 0; background: none}
+.st-root .st-tab:is(:hover,[aria-current=page]) {color: var(--st-brand)}
+.st-root .st-tab[aria-current=page]::after {position: absolute; content: ""; bottom: -1px; height: 3px; width: 100%; background: currentColor; border-radius: 2px}
+.st-root .st-tag {display: inline-flex; background: var(--st-soft); border-radius: 6px; color: var(--st-brand); font-size: 12px; font-weight: 550; padding: 3px 9px}
+.st-root .st-empty {padding: 32px 10px; text-align: center; display: grid; justify-items: center; gap: 10px}
+.st-empty > svg {color: var(--st-brand); margin-bottom: 4px}
+.st-root .st-entry {
+  width: 100%; display: flex; gap: 14px; align-items: center; padding-block: 17px;
+  background: transparent; color: inherit; text-align: left; border: 0;
+}
+.st-root .st-entry + .st-entry {border-top: 1px solid var(--st-line)}
+.st-root .st-entry:last-child {padding-bottom: 0}
+.st-root .st-entry :is(h3, strong) {display: block; line-height: 1.55; font-size: 15px}
+.st-root .st-entry :is(a,button):hover, .st-root a.st-entry:hover, .st-root .st-jump:hover {color: var(--st-brand)}
+.st-root .st-jump {display: flex; gap: 10px; align-items: center; color: inherit}
+.st-root .st-entry .st-snippet {margin-top: 3px}
+.st-snippet {display:-webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow:hidden}
+.st-root .st-entry svg {flex-shrink: 0}
+.st-root .st-doc {white-space: pre-wrap; font-size: 16px; line-height: 1.9}
+.st-root .st-glyph {width: 42px; height: 42px; flex-shrink: 0; color: var(--st-brand); background: var(--st-soft); border-radius: 11px; display: grid; place-items: center}
+.st-root .st-back {display: inline-grid; place-items:center; width: 36px; height: 36px; border-radius: 50%; padding: 0; border: 1px solid var(--st-line); background: #fff; color: var(--st-ink)}
+.st-root .st-back:hover {background: var(--st-soft); color: var(--st-brand)}
+.st-root a {color: inherit}
+.st-root .st-head .st-text {color: var(--st-brand)}
+.st-root .st-profile {padding: 0; overflow: hidden}
+.st-sky {height: 144px; background: #c8eaff url('assets/islands.webp') center 55% / cover no-repeat; image-rendering: pixelated}
+.st-root .st-card-body {padding: 0 30px 24px; gap: 14px}
+.st-root .st-portrait {margin-top: -34px; background: #fff; padding: 4px; border-radius: 50%; line-height: 0}
+.st-root .st-portrait img {border-radius: 50%}
+.st-root .st-profile-actions {min-height: 60px; gap: 9px}
+.st-root .st-square {padding: 0; width: 39px}
+.st-root .st-bio {gap: 8px; font-size: 15px}
+.st-root .st-bio p.st-muted > span {gap: 5px}
+.st-root .st-available {color: #117057; background: #e5f8f0; font-size: 12px; border-radius: 20px; padding: 3px 9px; display: inline-flex; align-items: center; gap: 6px}
+.st-available::before {content: ""; display: inline-block; width: 6px; height: 6px; background: #1ba47c; border-radius: 50%}
+.st-root .st-pills {gap: 7px}
+.st-root .st-stats {display: flex; gap: 38px; border-top: 1px solid var(--st-line); padding-top: 16px; margin-top: 4px}
+.st-root .st-stat {display: flex; align-items: baseline; gap: 6px; color: var(--st-dim); font-size: 13px}
+.st-stat strong {font-weight: 700; font-size: 19px; color: var(--st-ink); line-height: 1.3}
+.st-stat:hover strong, .st-root .st-stat:hover {color: var(--st-brand)}
+.st-root .st-private {margin-top: 18px}
+.st-private summary {cursor: pointer; margin-bottom: 8px; font-weight: 600}
+.st-root .st-settings {margin-top: 22px; border-top: 1px solid var(--st-line)}
+.st-root .st-switch {cursor: pointer}
+.st-root .st-switch input {appearance: none; height: 24px; width: 43px; border-radius: 16px; background: #a3afbd; padding: 3px; cursor: pointer; flex-shrink: 0}
+.st-switch input:checked {background: var(--st-brand)}
+.st-switch input::before {content: ""; display: block; height: 18px; width: 18px; border-radius: 50%; background: white}
+.st-switch input:checked::before {transform: translateX(19px)}
+.st-root .st-logout {margin-top: 18px}
+.st-root .st-auth {display: grid; grid-template-columns: 45% 55%; padding: 0; max-width: 900px; margin: 24px auto; overflow: hidden}
+.st-auth-art {position: relative; min-height: 100%; isolation: isolate; background: #d5edff}
+.st-auth-art > img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; z-index: -1; image-rendering: pixelated}
+.st-auth-art > div {position: absolute; top: 28px; left: 30px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; background: #fffc; border-radius: 14px; font-size: 22px; letter-spacing: -.7px}
+.st-auth-art > div > img {border-radius: 10px; object-fit: cover}
+.st-auth-form {padding: clamp(32px,5cqw,56px)}
+.st-auth-form .st-head {margin-bottom: 4px}
+.st-root .st-auth-actions {gap: 10px; padding-top: 6px}
+.st-root .st-auth-actions .st-btn {min-height: 45px}
+.st-root .st-hint {margin-top: 6px}
+.st-root > .st-stack > .st-head {margin-bottom: 0}
+.st-root .st-author {margin-block: 4px}
+.st-root .st-inbox-grid {display: grid; grid-template-columns: minmax(250px,32%) minmax(0,1fr); overflow: hidden; padding: 0}
+.st-contacts {border-right: 1px solid var(--st-line)}
+.st-contact-head, .st-room-head {padding: 17px 20px; border-bottom: 1px solid var(--st-line); display: flex; align-items: center; gap: 9px; min-height: 76px}
+.st-root .st-contact {display: flex; align-items: center; gap: 12px; padding: 18px; border-bottom: 1px solid var(--st-line)}
+.st-root .st-contact:hover, .st-root .st-contact.st-selected {background: var(--st-soft)}
+.st-root .st-contact.st-selected {box-shadow: inset 3px 0 var(--st-brand)}
+.st-root .st-line {min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.st-root .st-dot {width: 7px; height: 7px; background: var(--st-brand); border-radius: 50%}
+.st-root.st-compact .st-inbox-grid {display: block}
+.st-root.st-compact .st-inbox-grid:not(.st-opened) .st-room, .st-root.st-compact .st-opened .st-contacts {display: none}
+.st-root .st-room {display: flex; flex-direction: column; min-width: 0; min-height: 530px; height: clamp(530px, calc(100dvh - 250px), 720px)}
+.st-root .st-application {margin: 16px 20px 0; padding: 14px; border-radius: 11px; background: var(--st-soft)}
+.st-root .st-application .st-glyph {background: white}
+.st-root .st-conversation {flex: 1; min-height: 0; overflow-y: auto; overflow-wrap: anywhere; padding: 18px 20px 25px}
+.st-root .st-conversation .st-time {text-align: center; margin-bottom: 14px}
+.st-root .st-bubble-row {display: flex; align-items: start; gap: 10px; margin-top: 14px}
+.st-root .st-bubble-row.st-mine {justify-content: flex-end}
+.st-root .st-bubble {background: #f1f4f8; padding: 12px 15px; max-width: 76%; border-radius: 3px 14px 14px; white-space: pre-wrap}
+.st-root .st-mine .st-bubble {color: white; background: var(--st-brand); border-radius: 14px 3px 14px 14px}
+.st-callout {display:flex; align-items:center; gap: 6px; padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid #ffffff4f; font-weight: 600}
+.st-callout:hover {text-decoration: underline}
+.st-root .st-delivery {text-align: right; padding-right: 43px; font-size: 11px; color: var(--st-dim); margin-top: 4px}
+.st-root .st-chat-box {border-top: 1px solid var(--st-line); padding: 14px 20px; display: grid; gap: 6px}
+.st-root .st-chat-box textarea {border: none; resize: none; min-height: 42px; padding: 0; background: transparent}
+.st-root .st-chat-box textarea:focus {outline-offset: 5px}
+
+@container studio (max-width: 820px) {
+  .st-root .st-split {grid-template-columns: minmax(0,1fr); gap: 16px}
+  .st-root .st-panel:not(.st-profile,.st-auth,.st-inbox-grid) {padding: 20px}
+  .st-root .st-sky {height: 130px}
+  .st-root .st-body {min-height: 140px; height: 200px}
+  .st-root .st-auth {grid-template-columns: 38% 62%}
+}
+@container studio (max-width: 700px) {
+  .st-root .st-inbox-grid {display: block}
+  .st-root .st-contacts {border-right: 0}
+  .st-root .st-contact-head {min-height: 55px}
+  .st-root .st-contact:last-child {border-bottom: 0}
+  .st-root.st-compact .st-contact.st-selected {background: transparent; box-shadow: none}
+  .st-root .st-room {height: calc(100dvh - 175px); min-height: 500px}
+  .st-root .st-room-head {padding: 13px 14px; min-height: 64px; gap: 9px}
+  .st-root .st-auth {grid-template-columns: 1fr; max-width: 465px; margin-block: 0}
+  .st-root .st-auth-art {height: 130px}
+  .st-root .st-auth-art > div {top: 16px; left: 20px; font-size: 19px; padding: 6px 11px 6px 6px}
+  .st-root .st-auth-art > div img {width: 32px; height: 32px}
+  .st-root .st-auth-form {padding: 24px}
+}
+@container studio (max-width: 520px) {
+  .st-root h1 {font-size: 22px}
+  .st-root h2 {font-size: 17px}
+  .st-root .st-head {margin-bottom: 14px}
+  .st-root .st-panel:not(.st-profile,.st-auth,.st-inbox-grid) {padding: 17px}
+  .st-root .st-panel {border-radius: 14px}
+  .st-root .st-entry {gap: 10px}
+  .st-root .st-stack {gap: 15px}
+  .st-root .st-tabs {gap: 20px}
+  .st-root .st-tab {font-size: 14px}
+  .st-root .st-btn {min-height: 41px; padding-inline: 12px}
+  .st-root .st-back {width: 36px; height: 36px}
+  .st-root .st-pair {grid-template-columns: 1fr; gap: 14px}
+  .st-root :where(input:not([type=checkbox],[type=file]), textarea, select) {font-size: 16px}
+  .st-root .st-large {font-size: 19px !important}
+  .st-root .st-card-body {padding: 0 17px 18px; gap: 9px}
+  .st-root .st-sky {height: 102px; background-position: 70% 64%}
+  .st-root .st-profile-actions {min-height: 54px}
+  .st-root .st-portrait {margin-top: -26px}
+  .st-root .st-portrait img {width: 65px !important; height: 65px !important}
+  .st-root .st-square {width: 41px; padding: 0}
+  .st-root .st-bio {gap: 8px; font-size: 14px}
+  .st-root .st-bio p.st-muted {gap: 8px}
+  .st-root .st-stats {justify-content: space-around; gap: 12px; padding-top: 14px; margin-top: 8px}
+  .st-root .st-stat {flex-direction: column; align-items: center; gap: 3px; font-size: 12px}
+  .st-root .st-auth-actions {gap: 9px}
+  .st-root .st-auth-form {padding: 20px}
+  .st-root .st-conversation {padding: 14px 12px 18px}
+  .st-root .st-bubble {padding: 10px 12px; max-width: 81%}
+  .st-root .st-contact, .st-root .st-chat-box {padding: 14px}
+  .st-root .st-application {margin: 12px 12px 0; padding: 10px; gap: 10px}
+  .st-root .st-application h3, .st-root .st-room-head h3 {font-size: 14px}
+  .st-root .st-author {margin-block: 0}
+  .st-root [data-st-form=compose] .st-tabs {gap: 0; justify-content: space-between}
+  .st-root [data-st-form=compose] .st-tab {gap: 4px; padding-bottom: 12px}
+  .st-root .st-body {min-height: 128px; height: 155px}
+}
+@container studio (max-width: 345px) {
+  .st-root .st-tab > svg {display:none}
+  .st-root .st-room-head .st-jump > img {display:none}
+  .st-root .st-room-head .st-text {font-size: 12px}
+  .st-root .st-auth-art {height: 96px}
+  .st-root .st-stat {font-size: 11px}
+  .st-root .st-btn {padding-inline: 10px}
+}
+@media(max-width:760px){
+  [data-page=publish] .st-root .st-body{height:128px}
+  [data-page=publish] .st-root .st-hint{display:none}
+  [data-page=publish] .st-root .st-stack{gap:13px}
+}

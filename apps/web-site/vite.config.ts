@@ -6,6 +6,24 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     port: 4174,
+    proxy: {
+      '/api': 'http://127.0.0.1:8888',
+    },
+  },
+  preview: {
+    host: '127.0.0.1',
+    port: 4174,
+    proxy: {
+      '/api': 'http://127.0.0.1:8888',
+    },
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        index: 'index.html',
+        rankings: 'rankings.html',
+        market: 'market.html',
+      },
+    },
   },
 });
-

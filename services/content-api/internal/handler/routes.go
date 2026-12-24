@@ -185,5 +185,120 @@ func RegisterRoutes(server *rest.Server, ctx *svc.ServiceContext) {
 			Path:    "/api/v1/upload",
 			Handler: UploadHandler(ctx),
 		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/community",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodGet,
+			Path:    "/api/v1/community",
+			Handler: CommunityHandler(ctx),
+		},
+		{
+			Method:  http.MethodPut,
+			Path:    "/api/v1/users/profile",
+			Handler: UpdateProfileHandler(ctx),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/users/profile",
+			Handler: UpdateProfileHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/users/preferences",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodPut,
+			Path:    "/api/v1/users/preferences",
+			Handler: UpdatePreferencesHandler(ctx),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/users/preferences",
+			Handler: UpdatePreferencesHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/likes",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/likes",
+			Handler: ToggleLikeHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/comments",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/comments",
+			Handler: CreateCommentHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/projects",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/projects",
+			Handler: CreateProjectHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/opportunities",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/opportunities",
+			Handler: CreateOpportunityHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/saves",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/saves",
+			Handler: SaveHandler(ctx),
+		},
+		{
+			Method:  http.MethodDelete,
+			Path:    "/api/v1/saves",
+			Handler: SaveHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/messages",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodGet,
+			Path:    "/api/v1/messages",
+			Handler: MessagesHandler(ctx),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/messages",
+			Handler: MessagesHandler(ctx),
+		},
+		{
+			Method:  http.MethodOptions,
+			Path:    "/api/v1/messages/read",
+			Handler: OptionsHandler(),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/messages/read",
+			Handler: ReadMessagesHandler(ctx),
+		},
 	})
 }

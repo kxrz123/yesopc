@@ -308,10 +308,30 @@ PK：`(notification_id, user_id)`。
 
 ---
 
-## 5. 相关文件
+## 5. 社区扩展表
+
+官网社区在内容域之上增加名片、项目、机会、互动和私信。完整 DDL 见 `docs/supabase-migration-community-v20261224.sql`；`content-api` 启动时会按同一份 SQL 做幂等迁移。
+
+| 表 | 用途 |
+|----|------|
+| `user_profiles` | 创业者公开名片：昵称、身份、城市、介绍、技能、阶段、头像序号 |
+| `user_preferences` | 合作意向、消息免打扰、新动态默认仅自己可见 |
+| `projects` | 项目市场条目 |
+| `opportunities` | 机会广场条目 |
+| `note_likes` / `note_comments` | 动态喜欢与回复 |
+| `user_saves` | 动态 / 文章 / 项目 / 机会的统一收藏 |
+| `dm_messages` | 站内私信，可选关联机会 |
+| `ranking_boards` / `ranking_items` | 工具榜编辑数据 |
+
+`notes` 增补 `title`、`topic`、`project_id`。既有 `user_follows`、`user_article_favorites` 继续给 Flutter 使用；文章收藏会同步写入 `user_saves`。
+
+---
+
+## 6. 相关文件
 
 | 文件 | 说明 |
 |------|------|
 | `docs/database-erd.png` | ER 图 **PNG**（由 `.mmd` 导出，提交到仓库） |
 | `docs/database-erd.mmd` | Mermaid **源码**，与本文档内 `erDiagram` 保持一致 |
 | `docs/database-design.md` | 本设计说明 + 内嵌 Mermaid |
+| `docs/supabase-migration-community-v20261224.sql` | 社区库表与榜单种子 |

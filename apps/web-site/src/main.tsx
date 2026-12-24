@@ -1,14 +1,2 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-
-const root = document.getElementById('root');
-
-if (root) {
-  ReactDOM.createRoot(root).render(
-    <React.StrictMode>
-      {/* 预留：后续可以把整个官网改写为 React 组件 */}
-      <></>
-    </React.StrictMode>,
-  );
-}
-
+// 官网页面由 index.html 与 public/js 驱动。保留空入口，避免构建时引用已下线的落地页脚本。
+export {};

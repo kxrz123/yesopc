@@ -52,6 +52,10 @@ func main() {
 	}
 	defer func() { _ = ctx.DB.Close() }()
 
+	if err := handler.MigrateCommunity(ctx.DB); err != nil {
+		log.Fatal(err)
+	}
+
 	server := rest.MustNewServer(c.RestConf)
 	defer server.Stop()
 
@@ -108,7 +112,7 @@ func corsMiddleware(allowOrigin string) rest.Middleware {
 				w.Header().Set("Access-Control-Allow-Origin", reqOrigin)
 				w.Header().Set("Vary", "Origin")
 			}
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
 			if r.Method == http.MethodOptions {
 				w.WriteHeader(http.StatusNoContent)

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>山岚</title>
+  <defs>
+    <linearGradient id="p5" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#252D43"/>
+      <stop offset="1" stop-color="#11172B"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#p5)" d="M0 0h64v64H0z"/>
+  <circle cx="42.5" cy="19" r="5.5" fill="#F6C077"/>
+  <path d="m7 45 18-28a2 2 0 0 1 3.4 0L46 45H34L24 30l-9 15z" fill="#E3F6F7"/>
+  <path d="m26 45 12-17a2 2 0 0 1 3.4 0L56 48l-16-5-12 5-14-2z" fill="#88DBCD"/>
+  <path d="m28 45 6-9 6 7z" fill="#34B7A4"/>
+</svg>

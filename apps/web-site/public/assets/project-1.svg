@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>FlowNote</title>
+  <defs>
+    <linearGradient id="p1" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#465BFF"/>
+      <stop offset="1" stop-color="#7434EB"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#p1)" d="M0 0h64v64H0z"/>
+  <g fill="#fff">
+    <rect x="11" y="26" width="6" height="13" rx="3"/>
+    <rect x="20" y="19" width="6" height="27" rx="3"/>
+    <rect x="29" y="11" width="6" height="42" rx="3"/>
+    <rect x="38" y="23" width="6" height="21" rx="3"/>
+    <rect x="47" y="28" width="6" height="11" rx="3"/>
+  </g>
+  <circle cx="41" cy="15" r="3.2" fill="#73F7DD"/>
+</svg>

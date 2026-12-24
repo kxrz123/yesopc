@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>PageMint</title>
+  <defs>
+    <linearGradient id="p3" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#07BDA1"/>
+      <stop offset="1" stop-color="#008E75"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#p3)" d="M0 0h64v64H0z"/>
+  <path d="M13 13h27a11 11 0 0 1 11 11v17a10 10 0 0 1-10 10H23a10 10 0 0 1-10-10z" fill="#66E3B9"/>
+  <path d="M13 13h17a10 10 0 0 1 10 10v11a6 6 0 0 1-6 6H23a10 10 0 0 1-10-10z" fill="#fff"/>
+  <path d="M25 27h17a9 9 0 0 1 9 9v15H35a10 10 0 0 1-10-10z" fill="#ADFFCE"/>
+  <path d="M25 27h15v7a6 6 0 0 1-6 6h-9z" fill="#058B78"/>
+</svg>
