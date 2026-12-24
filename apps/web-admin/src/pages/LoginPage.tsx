@@ -33,7 +33,8 @@ export const LoginPage: React.FC = () => {
           }}
         >
           <img
-            src="/logo/logo14.jpg"
+            // Vite 会根据 defineConfig.base 生成正确的静态资源前缀；这里避免写死到站点根 "/"
+            src={`${import.meta.env.BASE_URL}logo/logo14.jpg`}
             alt="YesOPC Logo"
             style={{
               width: 48,

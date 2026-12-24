@@ -29,7 +29,7 @@ const LoginRoute: React.FC = () => {
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/admin">
       <Routes>
         <Route
           path="/"
