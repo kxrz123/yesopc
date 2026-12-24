@@ -161,9 +161,7 @@
   function login(id) {
     const join = id === 'join' || id === 'register';
     return `<div class="st-auth st-panel">
-      <div class="st-auth-art"><img src="assets/islands.webp" alt=""><div>
-        <img src="assets/brand.jpg" alt="" width="40" height="40"><strong>YesOPC</strong>
-      </div></div>
+      <div class="st-auth-art"><img src="assets/islands.webp" alt=""></div>
       <form data-st-form="login" class="st-stack st-auth-form" autocomplete="off">
         ${head(join?'加入 YesOPC':'欢迎回来','',false)}
         ${tabs([['login','账号登录'],['login/join','首次注册']],join?'login/join':'login')}
